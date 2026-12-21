@@ -28,15 +28,18 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="participants-section">
               <strong>Participants (${details.participants.length}/${details.max_participants}):</strong>
               <ul class="participants-list">
-                ${details.participants.map((email, index) => `
+                ${details.participants.map((email, index) => {
+                  const escapedEmail = email.replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`);
+                  return `
                   <li>
-                    <span>${email}</span>
-                    <button class="remove-participant-button" type="button" data-participant-index="${index}" aria-label="Unregister ${email}">
+                    <span>${escapedEmail}</span>
+                    <button class="remove-participant-button" type="button" data-participant-index="${index}" aria-label="Unregister ${escapedEmail}">
                       <svg aria-hidden="true" viewBox="0 0 16 16" focusable="false">
                         <path d="M5.5 2h5l.5 1h3v1H2V3h3l.5-1ZM3.5 5h9l-.6 9h-7.8l-.6-9ZM6 6v6h1V6H6Zm3 0v6h1V6H9Z" />
                       </svg>
                     </button>
-                  </li>`).join("")}
+                  </li>`;
+                }).join("")}
               </ul>
             </div>
           `;
